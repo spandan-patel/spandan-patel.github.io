@@ -1,0 +1,74 @@
+{
+  "order": 1,
+  "cardTitle": "Sketcharoo",
+  "title": "My Internship at CYA Live",
+  "thumbnail": "sketcharoo.png",
+  "youtubeId": "Mcc6AD8PlSw",
+  "tools": [
+    "unity",
+    "csharp",
+    "websocket"
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Cya Live ([Company's Website](https://www.cya.live/))"
+    },
+    {
+      "label": "Duration",
+      "value": "September 2021 to December 2021"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Game - Sketcharoo"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A similar version of popular board game \"Pictionary\".",
+        "Players will use CYA's platform to communicate for guessing the drawing.",
+        "Moderators/hosts have control of the game flow (i.e. they will decide who will be the drawer for each round)."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "About the Game - Mafia/Warewolf Development Stage"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A similar version of popular board game \"Mafia\" and \"Warewolf\".",
+        "Players will use CYA's platform to communicate for game communication.",
+        "Moderators/hosts have control of the game flow (i.e. they will add players, they will decide gameplay rules(lobby settings) of the game)."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "My Contribution"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Implemented the gameplay mechanics of multiplayer board game using custom websocket API in Unity Engine.",
+        "Collaborated closely with other Developers and Designers to deliver better and engaging Gameplay.",
+        "Responsible for all of the UI programming and animations.",
+        "Optimized the code structure and workflow of multiplayer game by limiting data transfer to reduce workload on server.",
+        "Iterate, test and update mechanics and UI of the game as per design requirements."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Resources"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Color Picker](https://github.com/judah4/HSV-Color-Picker-Unity)",
+        "[Tween Library for UI Animations](https://assetstore.unity.com/packages/tools/animation/leantween-3595)",
+        "[MusicFX](https://www.kenney.nl/assets)"
+      ]
+    }
+  ]
+}

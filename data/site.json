@@ -1,0 +1,20 @@
+{
+  "name": "Spandan Patel",
+  "initials": "SP",
+  "theme": "blue",
+  "description": "Spandan Patel is a gameplay programmer and game developer working with Unreal Engine, Unity, C++ and C#.",
+  "titles": ["Gameplay Programmer", "Game Developer", "Software Developer"],
+  "heroVideo": "assets/video/BGVideo.mp4",
+  "resume": "assets/resume/resume_games.pdf",
+  "about": [
+    "I'm Spandan Patel. I am currently working as a <bold><themeColor>Mid UI/Gameplay Programmer</themeColor></bold> at <bold><themeColor>Dream Sports</themeColor></bold>, a client of <bold><themeColor>Zebu Animation</themeColor></bold>. I have <bold><themeColor>%f Years</themeColor></bold> of experience working as Game Developer and Software Developer.",
+    "A Game Developer/Software Developer who is enthusiastic about mathematics, programming, and creativity. My enthusiasm for math, coding, creativity, and, of course, my passion for playing video games led me to pursue Game Development as a career option. My curiosity about how game mechanics work and my hunger for knowledge help me experiment and create different game prototypes. Because of this, I am able to grasp something new every day. The feeling of having bug- or error-free prototypes as the final result and the sensation of seeing your world or code come to life are the reasons why I want to become Game Developer."
+  ],
+  "skills": ["unreal", "unity", "cpp", "csharp", "python", "java", "github", "visualstudio"],
+  "contact": [
+    { "label": "Gmail", "icon": "email", "url": "mailto:spandan12patel10@gmail.com" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/spandan-patel" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/spandan-patel" },
+    { "label": "Twitter", "icon": "twitter", "url": "https://twitter.com/roadtogamedev" }
+  ]
+}

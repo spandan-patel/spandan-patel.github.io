@@ -1,0 +1,74 @@
+{
+  "order": 9,
+  "cardTitle": "Time Reversal Mechanics",
+  "title": "Time Reversal Ability",
+  "thumbnail": "timewalk.png",
+  "youtubeId": "18e_827r2fM",
+  "tools": [
+    "unity",
+    "csharp"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "2 types of Time Walk ability"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I implemented 2 different types of Time Reversal Ability in this project.",
+        "Below are some detailed example of both ability from above video."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Version 1"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Storage of Time - Unlimited Seconds",
+        "Reversal Time Rate - Normal Speed",
+        "Control Over Ability - Can travel back Till toggle turned off or First position reached",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "Mode13.gif",
+      "alt": "Version 1 demo"
+    },
+    {
+      "type": "code",
+      "file": "timereversal/version-1.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Version 2"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Storage of Time - Limited Seconds",
+        "Reversal Time Rate - Fast-Paced Reversal",
+        "Control Over Ability - Can't Stop the Reversal in between until First position reached.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "Mode23.gif",
+      "alt": "Version 2 demo"
+    },
+    {
+      "type": "code",
+      "file": "timereversal/version-2.cs"
+    }
+  ]
+}

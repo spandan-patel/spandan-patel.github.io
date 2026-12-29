@@ -1,0 +1,135 @@
+{
+  "order": 7,
+  "cardTitle": "Abilities of Some Dota 2 Heroes",
+  "title": "Abilities of some Dota 2 Heroes",
+  "thumbnail": "dota2ability.png",
+  "youtubeId": "Jm2Kc6VOPps",
+  "tools": [
+    "unity",
+    "csharp"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "Ability System, Buff/Debuff System"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I tried to implement Ability system of Heros, Buffs and Debuffs and CoolDown system of Dota 2 Game.",
+        "I implemented different types of abilites, like targeted abilities, non targeted abilities, and passive abilites.",
+        "The project also have player that uses click-to-move system and emenies that follows player and attack them when in attack range. All of these implemented using UnityNavMesh. Player and enemies also have attack system which will take Physical Damage, while damage done by Abilities act as Magical Damage.",
+        "But purpose of this project to recreate abilities of Dota 2 heroes.",
+        "Below are some detailed example of abilities from above video."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Bristleback 3rd Ability"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ability Type - Passive",
+        "Discription - This ability helps BristleBack to take less damage whenever he takes damage from rear or side.",
+        "White lines are for dubug purpose to see if damage is taken from back or not, and damage taken from side starts with red line and end at white line.",
+        "Extra - If Bristleback take more than certain amount of damage from the back, he release Quill Spray.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "BBSkill3.gif",
+      "alt": "Bristleback 3rd Ability demo"
+    },
+    {
+      "type": "code",
+      "file": "dota2ability/bristleback-3rd-ability.cs"
+    },
+    {
+      "type": "heading",
+      "text": "BristleBack 1st Ability"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ability Type - Target Unit",
+        "Discription - This ability add debuff to the target which reduce the armor and movement speed of target enemies. Multiple cast on same target stack up and refresh the duration of debuff.",
+        "Extra - This ability can stack upto maximum 4 times. The first debuff has more impact and after that stacked debuff affects the target less.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "BBSkill1.gif",
+      "alt": "BristleBack 1st Ability demo"
+    },
+    {
+      "type": "code",
+      "file": "dota2ability/bristleback-1st-ability.cs"
+    },
+    {
+      "type": "heading",
+      "text": "BristleBack 4th Ability"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ability Type - Passive",
+        "Discription - This ability add Buff on BristleBack whenever he cast any ability and this buff increase the movement speed and damage of this hero.",
+        "Extra - This buff can stack upto maximum 5 times. Each stack has its own duration and does not reset the buff duration of previous stack.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "BBSkill4.gif",
+      "alt": "BristleBack 4th Ability demo"
+    },
+    {
+      "type": "code",
+      "file": "dota2ability/bristleback-4th-ability.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Line 3rd Ability"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ability Type - Passive",
+        "Discription - This ability add Buff on Lina whenever she cast any ability and this buff increase the movement speed and attack speed of this hero.",
+        "Extra - This buff stacks upto maximum 3 times, and each time Lina casts any Spell, the whole duration of Buff resets.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "LinaSkill3.gif",
+      "alt": "Line 3rd Ability demo"
+    },
+    {
+      "type": "code",
+      "file": "dota2ability/line-3rd-ability.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Github Repo for all abilities from Video"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Bristleback](https://github.com/spandan-patel/Dota2Clone/tree/master/Assets/Scripts/BristleBack)",
+        "[Lina](https://github.com/spandan-patel/Dota2Clone/tree/master/Assets/Scripts/Lina)",
+        "[Sven](https://github.com/spandan-patel/Dota2Clone/tree/master/Assets/Scripts/Sven)",
+        "[Axe](https://github.com/spandan-patel/Dota2Clone/tree/master/Assets/Scripts/Axe)"
+      ]
+    }
+  ]
+}

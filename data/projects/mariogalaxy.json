@@ -1,0 +1,81 @@
+{
+  "order": 5,
+  "cardTitle": "Mario Galaxy's Gravity and Launch Star",
+  "title": "Mario Galaxy's Gravity and Launch Star Mechanics",
+  "thumbnail": "mariogalaxy.png",
+  "youtubeId": "s60ZzKNeoVY",
+  "tools": [
+    "unreal",
+    "cpp",
+    "blueprint"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "Creating Spherical Gravity and Understanding Spline Component"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I implemented spherical gravity by adding Physical velocity to Player at each frames.",
+        "I also created Launch Star system simialr to Original game using Unreal Engine's built-in Spline Component.",
+        "Unreal Engine's 3rd Person Example Project's default animations were not working because of Spherical Gravity System I have added to Characer. Therefore, I had to change animation blueprints that can work well with character animation and my gravity system.",
+        "Future Update - Enemies and Camera like Original Game",
+        "Code Snippets are below."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "PlayerPawn Class"
+    },
+    {
+      "type": "image",
+      "src": "mariocharacter.gif",
+      "alt": "PlayerPawn Class demo"
+    },
+    {
+      "type": "code",
+      "file": "mariogalaxy/playerpawn.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Launch Star"
+    },
+    {
+      "type": "image",
+      "src": "mariolaunchstar.gif",
+      "alt": "Launch Star demo"
+    },
+    {
+      "type": "code",
+      "file": "mariogalaxy/launch-star.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Inspired by"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Mario Galaxy's Launch Star by Mix and Jam](https://www.youtube.com/watch?v=T_3cne2tzYM)"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Resources"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Jammo Character by Mix and Jam](https://github.com/mixandjam/Jammo-Character)",
+        "[Character Animations](https://www.mixamo.com/)"
+      ]
+    }
+  ]
+}

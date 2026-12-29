@@ -1,0 +1,67 @@
+{
+  "order": 6,
+  "cardTitle": "Flocking Behaviour",
+  "title": "Flocking Behaviour",
+  "thumbnail": "flock.png",
+  "youtubeId": "K6-hfp2SV4Q",
+  "tools": [
+    "unreal",
+    "cpp"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "Flocking Behaviour using differernt approach"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I implemented Flocking Behaviour using Sphere Cast instead for Line tracing.",
+        "The result of behaviour will be similar to how flock work using line trace, just avoiding will not work well with other physics objects are placed in world.",
+        "But I have figured out to assist flocks. **Red Colored Arrow** at **0:13s** indicates the assistants I added for guiding flock to the direction of arrow, to keep them inside the box.",
+        "Using Sphere Cast will use more memory than line trace, so it will have performace issues if we increase the flock numbers. This approach won't work in real game, but I just wanted to implement flock using different method.",
+        "Below are some details of flocking algorithm from above video."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Flock class : Driver class for all Flock Agents"
+    },
+    {
+      "type": "code",
+      "file": "flocking/flock.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "FlockAgent class : Agent class for Flock mesh and colision"
+    },
+    {
+      "type": "code",
+      "file": "flocking/flockagent.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "CompositeBehaviour class : Behaviour class for calculating cohision, alignment, avoidance"
+    },
+    {
+      "type": "code",
+      "file": "flocking/compositebehaviour.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Inspired by"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Boids by Sebastian Lague](https://www.youtube.com/watch?v=bqtqltqcQhw)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "company": "Zebu Animation",
+    "role": "Mid UI/Gameplay Programmer",
+    "location": "Mumbai, India",
+    "start": "September 2026",
+    "end": "Present",
+    "tools": ["unreal", "cpp", "blueprint", "umg", "cursor", "perforce"],
+    "image": "dreamcricket.png",
+    "link": { "label": "View on Play Store", "url": "https://play.google.com/store/apps/details?id=in.dreamgamestudios.games.sports.dreamcricket3d" }
+  },
+  {
+    "company": "Leelaland Studio",
+    "role": "Game Developer",
+    "location": "Remote, India",
+    "start": "May 2026",
+    "end": "August 2026",
+    "tools": ["unity", "csharp", "sdks", "claudecode", "chatgpt"],
+    "image": "leelapur.png",
+    "link": { "label": "View on Play Store", "url": "https://play.google.com/store/apps/details?id=com.leelaland.games" }
+  },
+  {
+    "company": "TD Bank",
+    "role": "Platform Engineer",
+    "location": "Toronto, Canada",
+    "start": "July 2024",
+    "end": "March 2026",
+    "tools": ["databricks", "terraform", "python", "linux", "github", "githubactions"]
+  },
+  {
+    "company": "Delta Video Games - Mythrealm",
+    "role": "Game Developer (Part-time)",
+    "location": "Remote",
+    "start": "November 2024",
+    "end": "July 2025",
+    "tools": ["unreal", "cpp", "blueprint", "gas", "svn"],
+    "image": "mythrealm.jpg",
+    "link": { "label": "View on Steam", "url": "https://store.steampowered.com/app/1689390/Mythrealm/" }
+  },
+  {
+    "company": "Ravl Inc.",
+    "role": "Associate Engineer",
+    "location": "Toronto, Canada",
+    "start": "July 2024",
+    "end": "August 2025",
+    "tools": ["aws", "terraform", "githubactions", "python", "openai", "vagrant", "postman"]
+  },
+  {
+    "company": "Autonomicity Games Inc.",
+    "role": "Game Developer",
+    "location": "Remote",
+    "start": "January 2024",
+    "end": "May 2024",
+    "tools": ["unity", "csharp", "aws", "jira"],
+    "link": { "label": "View Company's Website", "url": "https://powrush.com/index.html" }
+  },
+  {
+    "company": "Indie Games Startup Landing Company",
+    "role": "Game Developer (Part-time)",
+    "location": "Remote",
+    "start": "January 2024",
+    "end": "April 2024",
+    "tools": ["unreal", "cpp", "blueprint", "trello"]
+  },
+  {
+    "company": "CYA Live",
+    "role": "Game Developer Intern",
+    "location": "Toronto, Canada",
+    "start": "September 2021",
+    "end": "December 2021",
+    "tools": ["unity", "csharp", "websocket", "gitlab", "confluence"],
+    "image": "sketcharoo.png",
+    "link": { "label": "View Details", "url": "internship.html" }
+  },
+  {
+    "company": "Softvan Pvt. Ltd.",
+    "role": "Software Developer",
+    "location": "Ahmedabad, Gujarat, India",
+    "start": "September 2019",
+    "end": "November 2020",
+    "tools": ["dotnet", "wpf", "csharp", "entityframework", "xaml"]
+  }
+]

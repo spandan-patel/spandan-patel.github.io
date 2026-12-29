@@ -1,0 +1,335 @@
+{
+  "order": 3,
+  "cardTitle": "Path Finding Algorithms",
+  "title": "Path Finding Algorithms - A* vs Dijkstra vs BFS vs DFS",
+  "thumbnail": "pathalgo.png",
+  "youtubeId": "OV2jyvFxRf0",
+  "tools": [
+    "unreal",
+    "cpp"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "Implementation of Grids, Pathfinding Algorithms"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I implemented different pathfinding/searching algorithms for comparing completion time, grid count, and much more of each algorithms.",
+        "I also implemented visualization flow to understand how each algorithms traverse.",
+        "Future Update - Random Maze Generator and Web Player Demo with UI interaction so others can visualize all functionality of project.",
+        "More details about each algorithms and code Snippets are below."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What is pathfinding/searching algorithm?"
+    },
+    {
+      "type": "paragraph",
+      "text": "We frequently search for routes in video games to get from one place to another. In addition to determining the quickest path, we also want to account for travel time. To determine the shortest route, a graph search technique can be used to find this path."
+    },
+    {
+      "type": "heading",
+      "text": "Comparison Table"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "A*",
+        "Dijkstra",
+        "BFS",
+        "DFS"
+      ],
+      "groups": [
+        {
+          "label": "Random Map 1",
+          "rows": [
+            {
+              "label": "Tiles Visisted",
+              "cells": [
+                "22",
+                "143",
+                "104",
+                "22"
+              ]
+            },
+            {
+              "label": "Tiles of Path",
+              "cells": [
+                "8",
+                "8",
+                "8",
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Random Map 2",
+          "rows": [
+            {
+              "label": "Tiles Visisted",
+              "cells": [
+                "20",
+                "90",
+                "68",
+                "170"
+              ]
+            },
+            {
+              "label": "Tiles of Path",
+              "cells": [
+                "6",
+                "6",
+                "6",
+                "169"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Random Map 3",
+          "rows": [
+            {
+              "label": "Tiles Visisted",
+              "cells": [
+                "25",
+                "126",
+                "89",
+                "84"
+              ]
+            },
+            {
+              "label": "Tiles of Path",
+              "cells": [
+                "7",
+                "7",
+                "7",
+                "83"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Breadth First Search (BFS)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Breadth First Search traverses in all directions equally. In addition to regular route finding, this approach is extremely helpful for procedural map construction, flow field pathfinding, and other kinds of map analysis."
+    },
+    {
+      "type": "paragraph",
+      "text": "Beginning at the root, each level's nodes are traversed one at a time, starting with the root, and continuing until all nodes have been traversed."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is accomplished via a Queue. The current level's unvisited nodes that are immediately surrounding them are all pushed into a queue, and the level's visited nodes are marked and removed from the queue."
+    },
+    {
+      "type": "paragraph",
+      "text": "Steps:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Queue and Array are initialized and empty.",
+        "Enqueue(Insert) Starting Node in Queue and marked that Node as visited, also add Starting Node in Array.",
+        "Now Enqueue all Neighbour Nodes of first added Node of Queue, and mark those Neighbour Nodes as visited. Also, set first added node as Parent Node for all Neighbour Nodes.",
+        "Dequeue(remove) first added Node od Queue.",
+        "Repeat Step 3 and 4 until Target is found.",
+        "If target is found, Nodes inside the Array is the path to Target Node from Start Node. tagr"
+      ]
+    },
+    {
+      "type": "image",
+      "src": "bfsalgo.gif",
+      "alt": "Breadth First Search (BFS) demo"
+    },
+    {
+      "type": "code",
+      "file": "pathalgo/breadth-first-search.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Depth First Search (DFS)"
+    },
+    {
+      "type": "paragraph",
+      "text": "An algorithm for exploring or traversing trees or graphs is called depth-first search. The algorithm begins at the root node (choosing some child node to be the root node in the case of a graph) and proceeds to explore as far as it can along each branch before turning around."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike BFS algorithm, we can use array (which will work as Stack) to store visited nodes. Before adding each surrounding nodes into stack, we will add first child node into stack, and keep on adding first child node and makring them as visited of each nodes into stack. If node does has any child node, we will remove the top most node from stack. Then, we will pick top most node again and follow same logic until we find target node."
+    },
+    {
+      "type": "paragraph",
+      "text": "Steps:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Stack and Array are initialized and empty.",
+        "Push Starting Node in Stack and marked that Node as visited, also add Starting Node in Array.",
+        "Now push first Neighbour Node of the top Node from the Stack, and mark first Neighbour Node as visited. Also, set the top Node of Stack as Parent Node for first Neighbour Node.",
+        "Repeat Step 3 until there are no Neighbour Nodes found from top Node of the Stack.",
+        "If no Neighbour Nodes found from Top Node of the Stack, remove the Top Node from Stack using Pop operation.",
+        "Repeat Step 3 to 5 until Target is Found.",
+        "If target is found, Nodes inside the Array is the path to Target Node from Start Node."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "dfsalgo.gif",
+      "alt": "Depth First Search (DFS) demo"
+    },
+    {
+      "type": "code",
+      "file": "pathalgo/depth-first-search.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Special Note for DFS and BFS Algorithms"
+    },
+    {
+      "type": "paragraph",
+      "text": "For traversing though each neighbour tiles in both algorithms, differnt search paths can be obtained based on which order we are traversing though neighbour tiles to Queue(BFS) or Stack(DFS)."
+    },
+    {
+      "type": "heading",
+      "text": "Dijkstra (also called Uniform Cost Search)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Up until now, we were just exploring neighbours in BFS/DFS algorithms and checking if we have found target or not. BFS/DFS does not generate shortest path, and if we consider weighted graph, BFS/DFS are useless. However, Dijkstra's algorithm always generate shortest path."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike BFS/DFS algorithms, We need to keep track of the total movement cost from the start location. We want to take the movement costs into account when deciding how to evaluate neighbours. We can use Array (which will work as Queue) to store tiles that need to be evaluated in Open List, and we can use Set to store tiles that are already evaluated in Close Set."
+    },
+    {
+      "type": "paragraph",
+      "text": "Below are some moevment cost that we will keep in mind for this algorithm:"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "GCost = Distance from Starting node.",
+        "HCost = Distance from End node, which is equal to 0, as we won't use HCost(Heuristic Cost) in Dijkstra algorithm.",
+        "FCost = GCost + HCost = GCost, as HCost is equal to 0."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Steps:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Set and Array are initialized and empty.",
+        "Insert Starting Node in the Array.",
+        "Go through all Nodes from the Array and get the Node with the lowest FCost value, and also set that node as a Current Node.",
+        "Remove Node with the lowest FCost from the Array and Insert that Node in Set.",
+        "Loop thorugh all Neighbour Nodes of Current Node.",
+        "Calculate cost of travelling from Start Node to all Neighbour Nodes (To calculate cost, add GCost of current node and cost of travelling from Current Node to Neighbour Node).",
+        "If Array does not has Neighbour Node or calculated cost of Neighbour Node is less than Neighbour Node's GCost, then set Neighbour Node's GCost as calculated cost. In addition, set Current Node as Parent Node for Neighbour Node, and Insert Neighbour Node in the Array.",
+        "Repeat Step 3 to 7 until Target Node found.",
+        "If target is found, Nodes inside the Array is the path to Target Node from Start Node."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "dijkstraalgo.gif",
+      "alt": "Dijkstra (also called Uniform Cost Search) demo"
+    },
+    {
+      "type": "code",
+      "file": "pathalgo/dijkstra.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "A* (also called A-Star)"
+    },
+    {
+      "type": "paragraph",
+      "text": "An optimized version of Dijkstra's Algorithm for a single destination is called A*. All locations can be reached by Dijkstra's Algorithm, while only one place or the nearest of many locations can be reached by A*. It gives priority to routes that appear to go in the direction of a goal."
+    },
+    {
+      "type": "paragraph",
+      "text": "A* works same as Dijkstra algorithm, but we only consider movement cost from starting node to current node(or neighbour nodes) in Dijkstra algorithm. However, we will calculate movement cost from neighbour nodes to target node (Heuristic value) in A* start algorithm when we are evaluating paths and their movement cost. Same as Dijkstra algorithm, we can use Array (which will work as Queue) to store tiles that need to be evaluated in Open List, and we can use Set to store tiles that are already evaluated in Close Set."
+    },
+    {
+      "type": "paragraph",
+      "text": "Below are some moevment cost that we will keep in mind for this algorithm:"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "GCost = Distance from Starting node.",
+        "HCost = Distance from End node, Heuristic Cost.",
+        "FCost = GCost + HCost."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Steps:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Set and Array are initialized and empty.",
+        "Insert Starting Node in the Array.",
+        "Go through all Nodes from the Array and get the Node with the lowest FCost value. If FCost value is same for any nodes, we will use Node with loweset HCost, and also set that node as a Current Node.",
+        "Remove Node with the lowest FCost from the Array and Insert that Node in Set.",
+        "Loop thorugh all Neighbour Nodes of Current Node.",
+        "Calculate cost of travelling from Start Node to all Neighbour Nodes (To calculate cost, add GCost of current node and cost of travelling from Current Node to Neighbour Node).",
+        "If Array does not has Neighbour Node or calculated cost of Neighbour Node is less than Neighbour Node's GCost, then set Neighbour Node's GCost as calculated cost and set Neighbour Node's HCost as distance between Neighbour Node and Target Node. In addition, set Current Node as Parent Node for Neighbour Node, and Insert Neighbour Node in the Array.",
+        "Repeat Step 3 to 7 until Target Node found.",
+        "If target is found, Nodes inside the Array is the path to Target Node from Start Node."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "astaralgo.gif",
+      "alt": "A* (also called A-Star) demo"
+    },
+    {
+      "type": "code",
+      "file": "pathalgo/a-star.cpp"
+    },
+    {
+      "type": "heading",
+      "text": "Special Note"
+    },
+    {
+      "type": "paragraph",
+      "text": "There is one more algorithm that is similar to Dijkstra and A* algorithm. It is called Greedy Best First Search Algorithm. Dijkstra algorithm uses movement cost from starting node to current node or neighbour node when evaluating paths. Greedy Best First Search uses movement cost from target node to current node or neighbour node when evaluating paths. A* uses both movement cost, that's why it works best from all other options."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dijkstra's Algorithm works well to find the shortest path, but it wastes time exploring in directions that aren't promising. Greedy Best First Search explores in promising directions but it may not find the shortest path. The A* algorithm uses both the actual distance from the start and the estimated distance to the goal."
+    },
+    {
+      "type": "heading",
+      "text": "Resources"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[A* Algorithm Article by Amit Patel (Red Blol Games)](https://www.redblobgames.com/pathfinding/a-star/introduction.html)",
+        "[BFS Algorithms](https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/?ref=lbp)",
+        "[DFS Algorithms](https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/?ref=lbp)"
+      ]
+    }
+  ]
+}

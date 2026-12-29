@@ -1,0 +1,184 @@
+{
+  "order": 8,
+  "cardTitle": "Troops, Spells and Defenses of COC/CR",
+  "title": "Troops, Spells and Defense Buildings of COC/CR",
+  "thumbnail": "coccr.png",
+  "youtubeId": "PNeUzBku4YI",
+  "tools": [
+    "unity",
+    "csharp"
+  ],
+  "facts": [
+    {
+      "label": "Learning Outcome",
+      "value": "Create different attack/defense behaviours"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Project"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I implemented different behaviours of Troops, Defense Buildings and Spells of Clash of Clans/ Clash Royale Game.",
+        "I implemented different types of troops/defenses behaviours, like some troops will attack all buildings, some troops will only attack defnse builings, not all buildings. Some defense buildings will only attack air troops, some will attack just groud troops, etc.",
+        "There are some troops/defense building that can do area damage as well. And some troops are melee attackers, while some are ranged troops, all of these is implemented in project.",
+        "For single targeted troops/defense buildings, sorting by distance for first target is also implemented.",
+        "Spell area indication to place the spell, effects of different spell is also covered in this project.",
+        "Below are some detailed example of Troops/Defense Buildings from above video."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Inferno Tower"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Defense Building",
+        "Attack type - Single target or multiple targets.",
+        "Single Target - Tower will only damage one troop at time, but it will deal more damage with time.",
+        "Multiple Target - Tower will deal constant damage to all nearby troops.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "InfernoTowerSinle.gif",
+      "alt": "Inferno Tower demo"
+    },
+    {
+      "type": "image",
+      "src": "InfernoTowerArea.gif",
+      "alt": "Inferno Tower demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/inferno-tower.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Baby Dragon"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Troop",
+        "Attack type - Area Damage, all buildings",
+        "Enraged - Enraged when it is the only air troop in certain radius and deals dobble damage.",
+        "No rage - Deals normal damage when other air troops are inside of certain radius.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "BabyDragon.gif",
+      "alt": "Baby Dragon demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/baby-dragon.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Lumberjack"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Troop",
+        "Attack type - Single Damage, all buildings",
+        "Extra - Lumberjack will drop Rage Spell when die.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "LumberJack.gif",
+      "alt": "Lumberjack demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/lumberjack.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Golem"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Troop",
+        "Attack type - Single Damage, only defense buildings",
+        "Extra - When Golem die and explode, it will take area damage and spawn 2 Golemites.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "Golem.gif",
+      "alt": "Golem demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/golem.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Heal Spell"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Spell",
+        "Discription - This spell will heal the troops inside spell radius.",
+        "Extra - This spell will not constantly heal all troops inside the radius, but it will heal troops at pulses, just like it work in the game.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "HealSpell.gif",
+      "alt": "Heal Spell demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/heal-spell.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Rage Spell"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Type - Spell",
+        "Discription - Increase attack speed and movement speed of troops.",
+        "Video and Code Snippet are below."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "RageSpell.gif",
+      "alt": "Rage Spell demo"
+    },
+    {
+      "type": "code",
+      "file": "coccrtroopsdefense/rage-spell.cs"
+    },
+    {
+      "type": "heading",
+      "text": "Github Repo for all troops,defense buildings and spells from Video"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[Troops](https://github.com/spandan-patel/ClashOfClansClone/tree/master/Assets/Scripts/Troops)",
+        "[Defenses](https://github.com/spandan-patel/ClashOfClansClone/tree/master/Assets/Scripts/Defenses)",
+        "[Spells](https://github.com/spandan-patel/ClashOfClansClone/tree/master/Assets/Scripts/Spells)"
+      ]
+    }
+  ]
+}

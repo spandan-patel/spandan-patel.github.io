@@ -1,262 +1,192 @@
-/**
-* Template Name: Folio - v4.7.0
-* Template URL: https://bootstrapmade.com/folio-bootstrap-portfolio-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-(function() {
-  "use strict";
+/* =========================================================
+   Portfolio — page behaviour (no libraries needed)
+   ========================================================= */
+(function () {
+  'use strict';
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
-    } else {
-      return document.querySelector(el)
-    }
-  }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
-      }
-    }
-  }
-
-  /**
-   * Easy on scroll event listener 
-   */
-  const onscroll = (el, listener) => {
-    el.addEventListener('scroll', listener)
-  }
-
-  /**
-   * Navbar links active state on scroll
-   */
-  let navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    let position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      let section = select(navbarlink.hash)
-      if (!section) return
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        navbarlink.classList.add('active')
-      } else {
-        navbarlink.classList.remove('active')
-      }
-    })
-  }
-  window.addEventListener('load', navbarlinksActive)
-  onscroll(document, navbarlinksActive)
-
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    let header = select('#header')
-    let offset = header.offsetHeight
-
-    if (!header.classList.contains('header-scrolled')) {
-      offset -= 16
-    }
-
-    let elementPos = select(el).offsetTop
-    window.scrollTo({
-      top: elementPos - offset,
-      behavior: 'smooth'
-    })
-  }
-
-  /**
-   * Toggle .header-scrolled class to #header when page is scrolled
-   */
-  let selectHeader = select('#header')
-  if (selectHeader) {
-    const headerScrolled = () => {
-      if (window.scrollY > 100) {
-        selectHeader.classList.add('header-scrolled')
-      } else {
-        selectHeader.classList.remove('header-scrolled')
-      }
-    }
-    window.addEventListener('load', headerScrolled)
-    onscroll(document, headerScrolled)
-  }
-
-  /**
-   * Back to top button
-   */
-  let backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
-    }
-    window.addEventListener('load', toggleBacktotop)
-    onscroll(document, toggleBacktotop)
-  }
-
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  /**
-   * Mobile nav dropdowns activate
-   */
-  on('click', '.navbar .dropdown > a', function(e) {
-    if (select('#navbar').classList.contains('navbar-mobile')) {
-      e.preventDefault()
-      this.nextElementSibling.classList.toggle('dropdown-active')
-    }
-  }, true)
-
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '.scrollto', function(e) {
-    if (select(this.hash)) {
-      e.preventDefault()
-
-      let navbar = select('#navbar')
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Scroll with ofset on page load with hash links in the url
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      if (select(window.location.hash)) {
-        scrollto(window.location.hash)
-      }
-    }
-  });
-
-  /**
-   * Hero type effect
-   */
-  const typed = select('.typed')
+  /* ---------- 1. Typing / erasing job titles in the hero ---------- */
+  var typed = document.querySelector('[data-typed]');
   if (typed) {
-    let typed_strings = typed.getAttribute('data-typed-items')
-    typed_strings = typed_strings.split(',')
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 30,
-      backDelay: 2000
+    var titles = typed.getAttribute('data-typed').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (reduceMotion || titles.length < 2) {
+      typed.textContent = titles[0] || '';
+    } else {
+      var ti = 0, ci = titles[0].length, phase = 'hold', wait = 0;
+      typed.textContent = titles[0];
+      setInterval(function () {
+        var t = titles[ti];
+        if (phase === 'type') {
+          ci = Math.min(ci + 1, t.length);
+          if (ci >= t.length) { phase = 'hold'; wait = 0; }
+        } else if (phase === 'hold') {
+          if (++wait > 22) { phase = 'erase'; }
+        } else if (phase === 'erase') {
+          ci = Math.max(ci - 1, 0);
+          if (ci === 0) { phase = 'pause'; wait = 0; ti = (ti + 1) % titles.length; }
+        } else if (++wait > 5) {
+          phase = 'type';
+        }
+        typed.textContent = titles[ti].slice(0, ci);
+      }, 75);
+    }
+  }
+
+  /* ---------- Hero video fades in once it can play (hidden if the file is missing) ---------- */
+  var video = document.querySelector('.hero__video');
+  if (video) {
+    var show = function () { video.classList.add('is-ready'); };
+    if (video.readyState >= 2) { show(); } else { video.addEventListener('loadeddata', show); }
+  }
+
+  /* ---------- 2. Navbar: hidden over the video, shown after it ---------- */
+  var navbar = document.querySelector('.navbar');
+  var hero = document.querySelector('.hero');
+  var lastY = window.scrollY;
+
+  function updateNavbar() {
+    if (!navbar || !hero || navbar.classList.contains('navbar--always')) { return; }
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+    var heroH = hero.offsetHeight;
+    var goingDown = y > lastY;
+    var visible = navbar.classList.contains('is-visible');
+
+    // Scrolling down: show once the whole video has been scrolled past.
+    if (goingDown && y >= heroH - 4) { visible = true; }
+    // Scrolling up: hide again when the video fills 70% of the screen.
+    var heroOnScreen = Math.max(0, Math.min(heroH - y, vh));
+    if (!goingDown && heroOnScreen >= 0.7 * vh) { visible = false; }
+    if (y < 10) { visible = false; }
+
+    navbar.classList.toggle('is-visible', visible);
+    lastY = y;
+  }
+
+  /* ---------- 3. Navbar highlights the section in view ---------- */
+  var navLinks = document.querySelectorAll('[data-section-link]');
+  function updateCurrentSection() {
+    if (!navLinks.length) { return; }
+    var current = '';
+    var vh = window.innerHeight;
+    navLinks.forEach(function (link) {
+      var section = document.getElementById(link.getAttribute('data-section-link'));
+      if (section && section.getBoundingClientRect().top <= vh * 0.45) { current = section.id; }
+    });
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute('data-section-link') === current;
+      link.classList.toggle('is-current', on);
+      if (on) { link.setAttribute('aria-current', 'true'); } else { link.removeAttribute('aria-current'); }
     });
   }
 
-  /**
-   * Testimonials slider
-   */
-  new Swiper('.services-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 1000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    },
-    breakpoints: {
-      320: {
-        slidesPerView: 1,
-        spaceBetween: 20
-      },
-      768: {
-        slidesPerView: 2,
-        spaceBetween: 20
-      },
-      1200: {
-        slidesPerView: 4,
-        spaceBetween: 20
-      }
-    }
+  /* ---------- 4. Experience: the line fills down to the middle of the screen,
+     and the last dot it has reached is highlighted with its card ---------- */
+  var line = document.querySelector('.timeline__line');
+  var rows = document.querySelectorAll('.tl-row');
+  function updateTimeline() {
+    if (!line || !rows.length) { return; }
+    var middle = window.innerHeight / 2;
+    var box = line.getBoundingClientRect();
+    var progress = Math.min(1, Math.max(0, (middle - box.top) / box.height));
+    line.style.setProperty('--progress', progress);
+
+    var reached = null;
+    rows.forEach(function (row) {
+      var dot = row.querySelector('.tl-dot').getBoundingClientRect();
+      if (dot.top + dot.height / 2 <= middle) { reached = row; }
+    });
+    rows.forEach(function (row) { row.classList.toggle('is-active', row === reached); });
+  }
+
+  /* ---------- 5. Project page: tool icons appear when scrolled to ---------- */
+  var toolRows = document.querySelectorAll('[data-reveal]');
+  function updateReveal() {
+    var vh = window.innerHeight;
+    toolRows.forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      el.classList.toggle('is-active', b.top < vh * 0.85 && b.bottom > vh * 0.1);
+    });
+  }
+
+  /* ---------- 6. Project page: YouTube demo reel ---------- */
+  document.querySelectorAll('[data-youtube-id]').forEach(function (box) {
+    var id = box.getAttribute('data-youtube-id').trim();
+    if (!id) { return; } // keeps the placeholder until you add a video id
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+    frame.title = box.getAttribute('data-title') || 'Project demo reel';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    box.innerHTML = '';
+    box.appendChild(frame);
   });
 
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item',
-        layoutMode: 'fitRows'
-      });
+  /* ---------- Run on scroll / resize ---------- */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateNavbar();
+      updateCurrentSection();
+      updateTimeline();
+      updateReveal();
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 
-      let portfolioFilters = select('#portfolio-flters li', true);
+  /* ---------- Length of each job in the timeline, e.g. "(1 year 9 months)" ----------
+     Months are counted from year 0. The start and end months both count. */
+  var today = new Date();
+  var thisMonth = today.getFullYear() * 12 + today.getMonth();
 
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
+  function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
 
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-
-      }, true);
-    }
-
+  document.querySelectorAll('[data-start-month]').forEach(function (el) {
+    var end = el.getAttribute('data-end-month') || thisMonth; // empty for the current job
+    var months = Math.max(1, Number(end) - Number(el.getAttribute('data-start-month')) + 1);
+    var parts = [];
+    if (months >= 12) { parts.push(plural(Math.floor(months / 12), 'year')); }
+    if (months % 12) { parts.push(plural(months % 12, 'month')); }
+    el.textContent = '(' + parts.join(' ') + ')';
   });
 
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
+  /* ---------- Years of experience, counted up to today (3 years 6 months = 3.5) ---------- */
+  document.querySelectorAll('[data-past-months]').forEach(function (el) {
+    var months = Number(el.getAttribute('data-past-months'));
+    var since = el.getAttribute('data-current-since');
+    if (since) { months += Math.max(0, thisMonth - Number(since) + 1); }
+    // Rounded down, so it never shows more than you have
+    el.textContent = (Math.floor(months * 10 / 12) / 10).toFixed(1);
   });
 
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
+  /* ---------- Dark mode button: the choice is remembered on every page ---------- */
+  var modeButton = document.querySelector('.mode-toggle');
+  function setMode(dark) {
+    if (dark) { document.documentElement.setAttribute('data-mode', 'dark'); }
+    else { document.documentElement.removeAttribute('data-mode'); }
+    modeButton.setAttribute('aria-pressed', String(dark));
+  }
+  if (modeButton) {
+    var isDark = function () { return document.documentElement.getAttribute('data-mode') === 'dark'; };
+    setMode(isDark());
+    modeButton.addEventListener('click', function () {
+      setMode(!isDark());
+      try { localStorage.setItem('mode', isDark() ? 'dark' : 'light'); } catch (e) { /* storage is blocked */ }
+    });
+    // The Back button can restore an old copy of a page, so apply the latest choice again
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) { return; }
+      try { setMode(localStorage.getItem('mode') === 'dark'); } catch (e) { /* storage is blocked */ }
+    });
+  }
 
-})()
+  /* Footer year */
+  var year = document.querySelector('[data-year]');
+  if (year) { year.textContent = new Date().getFullYear(); }
+})();

@@ -1,0 +1,70 @@
+{
+  "order": 2,
+  "cardTitle": "PacBros",
+  "title": "PacBros - Pacman Clone with Multiplayer",
+  "thumbnail": "pacbros.png",
+  "youtubeId": "wLHSpkroJMo",
+  "tools": [
+    "unity",
+    "csharp",
+    "photon"
+  ],
+  "facts": [
+    {
+      "label": "Team Members",
+      "value": "5 members"
+    },
+    {
+      "label": "Learning Outcome",
+      "value": "Basics of Multiplayer Games"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "About the Game"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Same play style like Pacman, but with upto 4 players.",
+        "Collect points and watch out for all the Ghosts. Eat cherry to activate ability to eat Ghosts.",
+        "Join the lobby created by your friend or create one yourself.",
+        "Play with others and collect the most points to WIN the game."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Responsibility"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Collaborated with other team members to create the clone of classical retro PACMAN game with twist of Multiplayer functionality.",
+        "Implemented Player controller and other Player mechanics.",
+        "Implemented Enemy AI using Unity Engine's built-in NavMesh system for chasing, avoidance and waypoint navigation behaviours.",
+        "Was responsible for implementing other Gameplay mechanics."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Download the Game"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Link - [Google Drive](https://drive.google.com/file/d/1bFQQBdKlSyBsKxdt3lvVPJTyQAGWbqPn/view?usp=share_link)"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Resources"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "[3D Assets and Music](https://assetstore.unity.com/packages/templates/tutorials/chomp-man-3d-game-kit-tutorial-174982)"
+      ]
+    }
+  ]
+}
