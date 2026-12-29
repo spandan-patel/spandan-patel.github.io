@@ -1,3 +1,4 @@
+import { versioned } from '../../core/files.js';
 import { html, raw } from '../../core/html.js';
 import { modeScript, modeToggle } from '../partials/modeToggle.js';
 import { navbar } from '../partials/navbar.js';
@@ -16,7 +17,7 @@ export const layout = ({ site, title, description, isHome = false, content }) =>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   ${modeScript}
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="${versioned('assets/css/styles.css')}">
 </head>
 <body>
 ${navbar({ site, isHome })}
@@ -27,7 +28,7 @@ ${content}
   </footer>
 ${modeToggle}
 
-  <script src="assets/js/main.js"></script>
+  <script src="${versioned('assets/js/main.js')}"></script>
 </body>
 </html>
 `;
